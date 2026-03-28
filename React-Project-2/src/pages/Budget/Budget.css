@@ -1,0 +1,107 @@
+.budget-page-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.budget-page-left, .budget-page-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.budget-input-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.rupee-prefix {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.budget-input { flex: 1; }
+
+/* Alerts */
+.over-budget-alert {
+  border-color: rgba(244, 63, 94, 0.3) !important;
+  background: rgba(244, 63, 94, 0.06) !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.warn-budget-alert {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  background: rgba(245, 158, 11, 0.06) !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Category breakdown */
+.category-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cat-breakdown-row { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.cat-breakdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cat-breakdown-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cat-emoji { font-size: 1rem; }
+.cat-name { font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); }
+
+.cat-breakdown-values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+}
+
+.cat-amount { font-size: 0.9rem; font-weight: 800; }
+.cat-pct { font-size: 0.7rem; color: var(--text-muted); }
+
+/* Overall stats */
+.overall-stats { display: flex; flex-direction: column; gap: 0; }
+
+.overall-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.overall-stat-row:last-child { border-bottom: none; }
+.overall-stat-row span { color: var(--text-muted); }
+.overall-stat-row strong { color: var(--text-primary); font-size: 0.9rem; }
+
+@media (max-width: 960px) {
+  .budget-page-grid { grid-template-columns: 1fr; }
+}
