@@ -10,45 +10,6 @@ Custom Hooks: Budget tracking, currency formatting, debounced search, and transa
 
 Project Structure
 
-react-Finance-Dash/
-└── React-Project-2/
-    ├── public/
-    ├── src/
-    │   ├── Components/
-    │   │   ├── BudgetCard/             # Budget progress and limit displays
-    │   │   ├── Charts/                 # IncomeExpenseBar, MonthlyTrendLine, SpendingPieChart
-    │   │   ├── EditTransactionModal/   # Modal for modifying existing transactions
-    │   │   ├── Filters/                # Category, type, and date filter controls
-    │   │   ├── Layout/                 # Main page wrapper
-    │   │   ├── SearchBar/              # Debounced transaction search input
-    │   │   ├── Sidebar/                # Navigation sidebar
-    │   │   └── TransactionCard/        # Individual transaction list items
-    │   ├── context/
-    │   │   └── FinanceContext.jsx      # Global state for transactions and budgets
-    │   ├── hooks/
-    │   │   ├── useBudget.js
-    │   │   ├── useCurrency.js
-    │   │   ├── useDebounce.js
-    │   │   └── useTransactions.js
-    │   ├── pages/
-    │   │   ├── AddTransaction/         # Form to log new income or expenses
-    │   │   ├── Analytics/              # Detailed visual spending breakdowns
-    │   │   ├── Budget/                 # Category budget management
-    │   │   ├── Dashboard/              # Main overview and recent activity
-    │   │   └── Transactions/           # Full searchable and filterable ledger
-    │   ├── services/
-    │   │   └── api.js                  # External service / currency API configuration
-    │   ├── utils/
-    │   │   └── currencyFormatter.js    # Currency display formatting helpers
-    │   ├── App.jsx
-    │   ├── App.css
-    │   ├── index.css
-    │   └── main.jsx
-    ├── index.html
-    ├── vite.config.js
-    └── package.json
-
-
 Features
 
 Dashboard Overview: Summary of total balance, income, expenses, and recent transactions.
