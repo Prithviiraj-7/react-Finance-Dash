@@ -1,59 +1,104 @@
-Finance-Dashboard
+# FinanceIQ - Personal Finance Dashboard
 
-A personal finance dashboard built with React and Vite. It allows users to track income and expenses, set category budgets, filter transaction histories, and view financial data through interactive charts.
+FinanceIQ is a personal finance dashboard built with React. It helps track income and expenses, manage a monthly budget and understand spending habits through charts and category-wise breakdowns.
 
-Tech Stack
+Transactions and budget settings are saved in the browser using localStorage, so the app can be used without a backend or database.
 
-Frontend: React, Vite, React Context API, CSS
+## Features
 
-Custom Hooks: Budget tracking, currency formatting, debounced search, and transaction filtering
+- **Dashboard:** View total income, expenses, net balance, top spending category and recent transactions.
+- **Transactions:** Add, edit and delete income or expense records with a title, amount, category, date and optional notes. Transactions can also be marked as recurring.
+- **Search and filters:** Search by title or notes, filter by category, transaction type and date range, and sort by date, amount or category.
+- **Monthly budget:** Set a spending limit, check the remaining balance and view warnings when spending approaches or exceeds the limit.
+- **Analytics:** View category-wise expenses, savings rate and income vs. expense comparisons over the last six months using pie, line and bar charts.
+- **Exchange rates:** View INR to USD and EUR exchange rates fetched from an external API.
 
-Project Structure
+## Tech Stack
 
-Features
+| Technology | Used for |
+| --- | --- |
+| React 19 | User interface |
+| Vite 8 | Development server and build tool |
+| React Router | Page navigation |
+| React Context API | Shared transaction and budget state |
+| Recharts | Financial charts |
+| React Hook Form and Yup | Forms and input validation |
+| Axios | Exchange rate API requests |
+| Framer Motion | UI animations |
+| React Icons and React Toastify | Icons and notifications |
+| CSS | Styling |
+| localStorage | Browser-based data storage |
 
-Dashboard Overview: Summary of total balance, income, expenses, and recent transactions.
+## Getting Started
 
-Transaction Management: Add, edit, and delete income or expense records.
+### Prerequisites
 
-Search and Filtering: Filter transactions by type, category, or keyword with debounced search.
+- Node.js 20.19+ (20.x) or 22.12+
+- npm
 
-Budgeting: Set spending limits per category and track progress with visual indicators.
+### Run locally
 
-Analytics: Visual breakdowns using bar charts (income vs. expense), line charts (monthly trends), and pie charts (category spending).
+Open a terminal in the repository root and navigate to the application folder:
 
-Currency Formatting: Multi-currency support and formatting utilities.
-
-Setup and Installation
-
-Prerequisites
-
-Node.js (v16 or higher)
-
-1. Clone the repository
-
-git clone https://github.com/your-username/react-Finance-Dash.git
-cd react-Finance-Dash/React-Project-2
-
-
-2. Install dependencies
-
+```bash
+cd React-Project-2
 npm install
-
-
-3. Start the development server
-
 npm run dev
+```
 
+Open `http://localhost:5173` in your browser (or the URL printed in the terminal).
 
-The application will be available at http://localhost:5173.
+No `.env` file, database setup or API key is required. An internet connection is needed to fetch exchange rates.
 
-Available Scripts
+**Note for Linux users:** The component folder is named `Components` in the repository, but imports refer to `components`. Rename the folder to `components` if you encounter module resolution errors on a case-sensitive filesystem.
 
-npm run dev - Starts the Vite development server
+## Project Structure
 
-npm run build - Builds the app for production
+```text
+react-Finance-Dash/
+├── README.md
+└── React-Project-2/
+    ├── public/
+    ├── src/
+    │   ├── assets/
+    │   ├── Components/       # Reusable UI components and charts
+    │   ├── context/          # Shared finance state and localStorage
+    │   ├── hooks/            # Transactions, budget, currency and search
+    │   ├── pages/            # Dashboard, Transactions, Budget, Analytics
+    │   ├── services/         # Exchange rate API
+    │   ├── utils/            # Currency and date formatting
+    │   ├── App.jsx           # Application routes
+    │   ├── main.jsx          # Entry point
+    │   └── index.css         # Global styles
+    ├── package.json
+    └── vite.config.js
+```
 
-npm run lint - Runs ESLint to check code quality
+## Pages
 
-npm run preview - Previews the production build locally
+| Route | Description |
+| --- | --- |
+| `/dashboard` | Financial overview and recent transactions |
+| `/transactions` | Transaction history, search, filters and editing |
+| `/transactions/new` | Add a new transaction |
+| `/budget` | Set and track the monthly budget |
+| `/analytics` | Charts and spending breakdown |
+
+## How Data Is Managed
+
+`FinanceContext` stores transactions and the monthly budget. The custom hooks calculate financial summaries, spending by category and budget usage from this shared state. Changes are saved to localStorage automatically.
+
+The app starts with sample transactions and a default monthly budget of ₹50,000. The sample transactions are dated March 2026, so the current month's budget and six-month charts may not show them. Add transactions with recent dates to try these features.
+
+Data stays in the browser and is not synced across devices. Recurring transactions are marked for reference; they are not automatically created every month.
+
+Exchange rates are fetched from `https://api.exchangerate-api.com/v4/latest/INR`. Transactions themselves are recorded in INR.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the app for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
